@@ -975,3 +975,5 @@ input:focus-visible {
     width: 100%;
   }
 }
+
+.overview{margin:16px 0}.overview img{width:100%;max-height:420px;object-fit:contain;background:white}.overview figcaption{font-size:.8rem;line-height:1.5;color:#64736a;max-height:5em;overflow:auto}

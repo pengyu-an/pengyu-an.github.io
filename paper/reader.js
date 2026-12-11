@@ -11,8 +11,10 @@ const md=window.markdownit({html:false}); md.disable("image");
 let section="fresh", digest, library, request=0;
 async function read(file){const response=await fetch("./data/"+file+".json");if(!response.ok)throw Error("读取失败，请刷新重试。");return response.json();}
 function paper(p,i){
+  const visual=p.figure?'<figure class="overview"><a href="'+escapeText(p.figure.url)+'" title="点击查看大图" target="_blank" rel="noreferrer"><img loading="lazy" src="'+escapeText(p.figure.url)+'" alt="'+escapeText(p.figure.caption)+'"></a><figcaption>'+escapeText(p.figure.caption)+' · '+link(p.figure.source,'原文出处')+'</figcaption></figure>':'<p class="hint">方法图暂未取得，可查看 PDF 原文。</p>';
+
   const note=k=>p[k]?'<details class="paper-abstract"><summary>'+(k==="rough"?"粗读笔记":"精读笔记")+'</summary><div class="markdown">'+md.render(p[k])+'</div></details>':"";
-  return '<article class="paper"><span class="rank">'+(i+1)+'</span><div><h3>'+link(p.url,p.title)+'</h3><div class="meta">'+escapeText(p.authors)+'</div><div class="tags">'+p.tags.map(t=>'<span class="tag">'+escapeText(t)+'</span>').join("")+'</div><p class="why">'+escapeText(p.reason)+'</p><details class="paper-abstract"><summary>论文摘要</summary><p>'+escapeText(p.abstract_zh||p.abstract)+'</p>'+(p.abstract_zh && p.abstract!==p.abstract_zh?'<details><summary>原文</summary><p>'+escapeText(p.abstract)+'</p></details>':'')+'</details>'+note("rough")+note("deep")+'<div class="actions">'+link(p.pdf,"PDF 原文")+'</div></div></article>';
+  return '<article class="paper"><span class="rank">'+(i+1)+'</span><div><h3>'+link(p.url,p.title)+'</h3><div class="meta">'+escapeText(p.authors)+'</div><div class="tags">'+p.tags.map(t=>'<span class="tag">'+escapeText(t)+'</span>').join("")+'</div><p class="why">'+escapeText(p.reason)+'</p>'+visual+'<details class="paper-abstract"><summary>论文摘要</summary><p>'+escapeText(p.abstract_zh||p.abstract)+'</p>'+(p.abstract_zh && p.abstract!==p.abstract_zh?'<details><summary>原文</summary><p>'+escapeText(p.abstract)+'</p></details>':'')+'</details>'+note("rough")+note("deep")+'<div class="actions">'+link(p.pdf,"PDF 原文")+'</div></div></article>';
 }
 function render(){
  if(!digest||!library)return;
