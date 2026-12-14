@@ -545,6 +545,12 @@
     .project-link:focus-visible { outline: 2px solid #287456; outline-offset: 4px; }
     .project-link strong { font-size: 1.2rem; }
     .project-link small { color: #777; }
+    .experience-entry { display: flex; align-items: center; gap: 24px; line-height: 1.8; }
+    .experience-entry img { width: 100px; height: 80px; object-fit: contain; flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .experience-entry { align-items: flex-start; gap: 16px; }
+      .experience-entry img { width: 64px; height: 64px; }
+    }
 </style>
 </head>
 <body>
@@ -555,6 +561,7 @@
         <a href="#home" class="active">Home</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#awards">Awards</a>
       </div>
@@ -619,6 +626,17 @@
                           and Jiangdong Mu</p><p class="meta"><em>International Conference on Energy, Electrical and Power Engineering (<strong>CEEPE</strong>)</em>, 2024</p>
  <div class="pub-links">
 <a href="https://ieeexplore.ieee.org/abstract/document/10586505">paper</a></div><p class="abstract">In this paper, we propose a low-voltage AC transmission system that uses full-bridge converters and bipolar voltage modulation to enable simultaneous power and data transfer in either direction over a shared two-wire link, validating its operating principles through simulations and characterizing how transmission-line parameters, switching frequency, transmission distance, and inverter dead time affect output voltage, load capacity, and transmission efficiency.</p></div></article></div></section>
+<section class="panel section" id="experience">
+  <div class="section-header"><h2>Experience</h2></div>
+  <div class="experience-entry">
+    <img src="images/xpeng_logo.png" alt="XPENG" loading="lazy" decoding="async">
+    <div>
+      <strong>Research Intern</strong>, XPENG, Shenzhen<br>
+      General Manipulation Department, Robotics Center<br>
+      Dec 2026 – Present · Supervised by <a href="https://scholar.google.com/citations?user=FzJ1aIsAAAAJ">Honghui Wang</a> and <a href="https://ttengwang.com">Teng Wang</a>
+    </div>
+  </div>
+</section>
 <section class="panel section" id="projects">
   <div class="section-header"><h2>Projects</h2></div>
   <a class="project-link" href="/paper/">
